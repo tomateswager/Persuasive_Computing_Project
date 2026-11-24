@@ -6,6 +6,7 @@ import { Welcome, How, Privacy, Pledge, TeamSetup } from './screens/Onboarding.j
 import { Home, Session, Prompt, Break, Done } from './screens/Loop.jsx';
 import { Levada, Landmark, League, Profile, Transparency, DeleteData, ChangeTeam } from './screens/Tabs.jsx';
 import Dashboard from './screens/Dashboard.jsx';
+import Poster from './screens/Poster.jsx';
 
 export default function App() {
   const [route, setRoute] = useState('loading');
@@ -13,7 +14,9 @@ export default function App() {
   const [data, setData] = useState(null);       // get_home()
   const [error, setError] = useState('');
   const [toast, setToast] = useState('');
-  const [isDash, setIsDash] = useState(location.hash.startsWith('#/dados'));
+  const pageOf = () => (location.hash.startsWith('#/dados') ? 'dados' : location.hash.startsWith('#/poster') ? 'poster' : null);
+  const [page, setPage] = useState(pageOf());
+  const isDash = !!page;
 
   const go = useCallback((r, p = {}) => { setParams(p); setRoute(r); window.scrollTo(0, 0); }, []);
   const say = useCallback((t) => { setToast(t); setTimeout(() => setToast(''), 2600); }, []);
@@ -48,7 +51,7 @@ export default function App() {
   }, [go, refresh]);
 
   useEffect(() => {
-    const onHash = () => setIsDash(location.hash.startsWith('#/dados'));
+    const onHash = () => setPage(pageOf());
     window.addEventListener('hashchange', onHash);
     if (!isDash) boot();
     return () => window.removeEventListener('hashchange', onHash);
@@ -56,7 +59,8 @@ export default function App() {
 
   useEffect(() => { if (!isDash && route === 'loading') boot(); }, [isDash]); // eslint-disable-line
 
-  if (isDash) return <Dashboard />;
+  if (page === 'dados') return <Dashboard />;
+  if (page === 'poster') return <Poster />;
 
   const ctx = { go, data, refresh, say, params, profile: data?.profile };
   const screens = {

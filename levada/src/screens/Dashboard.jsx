@@ -20,7 +20,7 @@ export default function Dashboard() {
           <h1 className="title">Dados do projeto</h1>
           <p className="muted">Persuasive Computing · Universidade da Madeira. Dados ao vivo, registados automaticamente pelo servidor.</p>
         </div>
-        <a className="link" href="/">Abrir a app</a>
+        <div className="row gap"><a className="link" href="/#/poster">Results Poster</a><a className="link" href="/">Abrir a app</a></div>
       </header>
       {err && <p className="error">{err}</p>}
       {!s && !err && <p className="muted">A carregar…</p>}
