@@ -75,6 +75,7 @@ export function Levada({ go, data, refresh, say }) {
             <Button kind="secondary" onClick={share}><Icon name="partilhar" size={18} /> Partilhar convite</Button>
           </section>
         )}
+        <Button kind="text" onClick={() => go('changeTeam')}>Mudar de equipa</Button>
       </main>
       <TabBar tab="levada" go={go} />
     </div>
@@ -171,6 +172,7 @@ export function Profile({ go, data, refresh, profile, say }) {
           </div>
         </section>
         <section className="card list">
+          <button className="list-row tap" onClick={() => go('changeTeam')}><span className="grow left">{data.team ? 'Mudar de equipa' : 'Entrar numa equipa'}</span><Icon name="chevron" color="var(--muted)" /></button>
           <button className="list-row tap" onClick={() => go('transparency')}><span className="grow left">Como te tentamos convencer</span><Icon name="chevron" color="var(--muted)" /></button>
           <a className="list-row tap" href="/#/dados" target="_blank" rel="noreferrer"><span className="grow left">Dados públicos do projeto</span><Icon name="chevron" color="var(--muted)" /></a>
           <button className="list-row tap" onClick={() => go('delete')}><span className="grow left red">Apagar os meus dados</span><Icon name="chevron" color="var(--muted)" /></button>
@@ -179,6 +181,28 @@ export function Profile({ go, data, refresh, profile, say }) {
       </main>
       <TabBar tab="perfil" go={go} />
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ Mudar de equipa
+export function ChangeTeam({ go, data, refresh, say }) {
+  const [busy, setBusy] = useState(false);
+  const team = data?.team;
+  async function leave() {
+    setBusy(true);
+    try { await api.leaveTeam(); await refresh(); say('Saíste da equipa. As tuas pausas continuam guardadas.'); go('levada'); }
+    catch (e) { say(e.message); setBusy(false); }
+  }
+  return (
+    <main className="screen pad">
+      <Back onClick={() => go(team ? 'levada' : 'perfil')} />
+      <h1 className="title">{team ? 'Mudar de equipa' : 'Entrar numa equipa'}</h1>
+      <p className="muted">
+        {team ? `Estás na equipa ${team.name}. ` : ''}As tuas pausas e a tua sequência ficam guardadas. Os km que já fizeste ficam na equipa onde os fizeste.
+      </p>
+      <TeamForm refresh={refresh} say={say} onDone={() => go('levada')} />
+      {team && <Button kind="secondary" onClick={leave} disabled={busy}>{busy ? 'A sair…' : 'Sair da equipa e ficar sozinho'}</Button>}
+    </main>
   );
 }
 

@@ -4,7 +4,7 @@ import { timerStore, readInviteCode } from './system.js';
 import { Toast, Button } from './ui.jsx';
 import { Welcome, How, Privacy, Pledge, TeamSetup } from './screens/Onboarding.jsx';
 import { Home, Session, Prompt, Break, Done } from './screens/Loop.jsx';
-import { Levada, Landmark, League, Profile, Transparency, DeleteData } from './screens/Tabs.jsx';
+import { Levada, Landmark, League, Profile, Transparency, DeleteData, ChangeTeam } from './screens/Tabs.jsx';
 import Dashboard from './screens/Dashboard.jsx';
 
 export default function App() {
@@ -63,7 +63,7 @@ export default function App() {
     welcome: Welcome, how: How, privacy: Privacy, pledge: Pledge, team: TeamSetup,
     home: Home, session: Session, prompt: Prompt, break: Break, done: Done,
     levada: Levada, landmark: Landmark, liga: League, perfil: Profile,
-    transparency: Transparency, delete: DeleteData,
+    transparency: Transparency, delete: DeleteData, changeTeam: ChangeTeam,
   };
   const Screen = screens[route];
 

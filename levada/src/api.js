@@ -49,6 +49,7 @@ export const api = {
     rpc('update_settings', { p_block: block, p_pledge: pledge, p_streak: streak }),
   createTeam: (name) => rpc('create_team', { p_name: name }),
   joinTeam: (code) => rpc('join_team', { p_code: code }),
+  leaveTeam: () => rpc('leave_team'),
   log: (type, data = {}) => rpc('log_event', { p_type: type, p_data: data }).catch(() => null),
   startBreak: (mode, source) => rpc('start_break', { p_mode: mode, p_source: source }),
   completeBreak: (startId, moves) => rpc('complete_break', { p_start_id: startId, p_moves: moves }),
