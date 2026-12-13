@@ -173,7 +173,7 @@ td { font-variant-numeric: tabular-nums; }
 .pz-wrap { background: #E9E6DC; min-height: 100dvh; padding: 16px; overflow-x: auto; }
 .pz-toolbar { max-width: 1123px; margin: 0 auto 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14px; flex-wrap: wrap; }
 .pz-print { width: auto; min-height: 44px; padding: 0 20px; }
-.pz { width: 1123px; height: 1587px; margin: 0 auto; background: var(--bg); padding: 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; color: var(--ink); font-size: 13.5px; line-height: 1.38; overflow: hidden; }
+.pz { width: 1123px; min-height: 1587px; margin: 0 auto; background: var(--bg); padding: 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; color: var(--ink); font-size: 13.5px; line-height: 1.38; }
 .pz h2 { font-family: var(--display); font-size: 19px; color: var(--green); margin: 0 0 8px; }
 .pz h3 { font-family: var(--display); font-size: 15px; margin: 0 0 4px; }
 .pz-head { background: var(--green); color: #fff; border-radius: 16px; padding: 20px 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -225,8 +225,11 @@ td { font-variant-numeric: tabular-nums; }
   html, body { background: var(--bg); }
   .no-print { display: none !important; }
   .pz-wrap { padding: 0; background: none; }
-  .pz { margin: 0; }
+  .pz { margin: 0; transform-origin: top left; }
+  .pz-sheet { width: 1123px; height: 1587px; overflow: hidden; }
   .pz-edit { border-color: transparent; }
   .pz-edit:empty { display: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+.pz-fit { font-size: 13px; color: var(--muted); }

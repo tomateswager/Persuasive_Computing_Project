@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { api } from '../api.js';
 import { abSummary } from '../stats.js';
@@ -74,6 +74,8 @@ export default function Poster() {
   const [err, setErr] = useState('');
   const [qr, setQr] = useState('');
   const [seed, setSeed] = useState(false);
+  const posterRef = useRef(null);
+  const [over, setOver] = useState(0);
 
   useEffect(() => {
     Promise.all([api.publicStats(), api.posterStats()]).then(([a, b]) => { setPub(a); setPs(b); })
@@ -83,6 +85,25 @@ export default function Poster() {
   }, []);
 
   const ab = useMemo(() => (ps ? abSummary(ps.ab_users || []) : null), [ps]);
+
+  // A3 = 1587 px de altura. Se o conteúdo for maior, ao imprimir reduz-se tudo para caber numa folha.
+  useEffect(() => {
+    const el = () => posterRef.current;
+    const measure = () => { if (el()) setOver(Math.max(0, el().scrollHeight - 1587)); };
+    const fit = () => {
+      const e = el(); if (!e) return;
+      e.style.transform = '';
+      const k = Math.min(1, 1587 / e.scrollHeight);
+      e.style.transform = k < 1 ? `scale(${k})` : '';
+      e.style.width = k < 1 ? `${1123 / k}px` : '';
+      e.style.minHeight = k < 1 ? `${1587 / k}px` : '';
+    };
+    const unfit = () => { const e = el(); if (e) { e.style.transform = ''; e.style.width = ''; e.style.minHeight = ''; } measure(); };
+    measure();
+    const ro = new ResizeObserver(measure); if (el()) ro.observe(el());
+    window.addEventListener('beforeprint', fit); window.addEventListener('afterprint', unfit);
+    return () => { ro.disconnect(); window.removeEventListener('beforeprint', fit); window.removeEventListener('afterprint', unfit); };
+  }, [pub, ps]);
   if (err) return <main className="pz-wrap"><p className="error">{err}</p></main>;
   if (!pub || !ps) return <main className="pz-wrap"><p className="muted">A carregar os dados…</p></main>;
 
@@ -120,9 +141,11 @@ export default function Poster() {
       <div className="pz-toolbar no-print">
         <span>Results Poster · os números atualizam-se sozinhos. Escreve nas caixas a tracejado e depois <b>Imprimir → Guardar como PDF</b> (A3, margens: nenhuma).</span>
         <button className="btn btn-primary pz-print" onClick={() => window.print()}>Imprimir / PDF</button>
+        {over > 0 && <span className="pz-fit">O conteúdo passa {Math.round(over)} px da folha A3: ao imprimir é reduzido {Math.round((1 - 1587 / (1587 + over)) * 100)} % para caber numa página.</span>}
       </div>
 
-      <article className="pz">
+      <div className="pz-sheet">
+      <article className="pz" ref={posterRef}>
         <header className="pz-head">
           <div>
             <div className="pz-logo">LEVADA</div>
@@ -215,6 +238,7 @@ export default function Poster() {
           Dados de {ps.first_event ? day(ps.first_event) : '–'} a {ps.last_event ? day(ps.last_event) : '–'} · gerado a {new Date(ps.generated_at).toLocaleString('pt-PT')} · números ao vivo em persuasive-computing-project.vercel.app/#/dados · dados brutos: exportação CSV entregue em anexo{seed ? ' · inclui dados de demonstração gerados' : ''}
         </footer>
       </article>
+      </div>
     </main>
   );
 }
