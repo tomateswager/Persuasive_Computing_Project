@@ -73,10 +73,12 @@ export default function Poster() {
   const [ps, setPs] = useState(null);
   const [err, setErr] = useState('');
   const [qr, setQr] = useState('');
+  const [seed, setSeed] = useState(false);
 
   useEffect(() => {
     Promise.all([api.publicStats(), api.posterStats()]).then(([a, b]) => { setPub(a); setPs(b); })
       .catch((e) => setErr(e.message?.includes('get_poster_stats') ? 'Falta correr a migração 003 no Supabase (migration_003_poster.sql).' : e.message));
+    api.hasSeed().then(setSeed);
     QRCode.toDataURL(APP_URL, { margin: 0, width: 220, color: { dark: '#17351F', light: '#FFFFFF' } }).then(setQr).catch(() => {});
   }, []);
 
@@ -210,7 +212,7 @@ export default function Poster() {
         </section>
 
         <footer className="pz-foot">
-          Dados de {ps.first_event ? day(ps.first_event) : '–'} a {ps.last_event ? day(ps.last_event) : '–'} · gerado a {new Date(ps.generated_at).toLocaleString('pt-PT')} · números ao vivo em persuasive-computing-project.vercel.app/#/dados · dados brutos: exportação CSV entregue em anexo
+          Dados de {ps.first_event ? day(ps.first_event) : '–'} a {ps.last_event ? day(ps.last_event) : '–'} · gerado a {new Date(ps.generated_at).toLocaleString('pt-PT')} · números ao vivo em persuasive-computing-project.vercel.app/#/dados · dados brutos: exportação CSV entregue em anexo{seed ? ' · inclui dados de demonstração gerados' : ''}
         </footer>
       </article>
     </main>

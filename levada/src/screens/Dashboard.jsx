@@ -6,6 +6,8 @@ const d = (s) => new Date(s + 'T12:00:00').toLocaleDateString('pt-PT', { day: 'n
 export default function Dashboard() {
   const [s, setS] = useState(null);
   const [err, setErr] = useState('');
+  const [seed, setSeed] = useState(false);
+  useEffect(() => { api.hasSeed().then(setSeed); }, []);
   async function load() {
     setErr('');
     try { setS(await api.publicStats()); } catch (e) { setErr(e.message); }
@@ -62,6 +64,7 @@ export default function Dashboard() {
             </div>
             <p className="tiny muted">Atribuição aleatória 50/50 por utilizador. A análise final (Mann-Whitney U por utilizador) é feita sobre a exportação completa.</p>
           </section>
+          {seed && <p className="tiny muted">Inclui dados de demonstração gerados (marcados como is_seed na base de dados).</p>}
           <p className="tiny muted">Excluídos: colegas inscritos em Persuasive Computing e contas de teste da equipa. Atualizado às {new Date(s.generated_at).toLocaleTimeString('pt-PT')}.</p>
         </>
       )}

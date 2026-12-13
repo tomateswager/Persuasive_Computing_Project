@@ -58,6 +58,7 @@ export const api = {
   league: () => rpc('get_league'),
   publicStats: () => rpc('get_public_stats'),
   posterStats: () => rpc('get_poster_stats'),
+  hasSeed: () => rpc('has_seed_data').catch(() => false),
   async deleteMyData() {
     await rpc('delete_my_data');
     await supabase.auth.signOut().catch(() => {});
