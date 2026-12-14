@@ -120,13 +120,6 @@ export default function Poster() {
   const ch = ps.checkins || {};
   const chTotal = (ch.Sim || 0) + (ch.Igual || 0) + (ch['Não'] || 0);
 
-  const goals = [
-    ['Utilizadores (fora da turma)', '≥ 30', pub.users, pub.users >= 30],
-    ['Pausas validadas', '≥ 500', pub.behaviours, pub.behaviours >= 500],
-    ['Pausas por utilizador ativo / semana', '≥ 5', num(perUserWeek), perUserWeek != null && perUserWeek >= 5],
-    ['Conversão aviso → pausa', '≥ 40 %', pct(conversion), conversion != null && conversion >= 0.4],
-    ['Voltaram numa 2.ª semana', '≥ 35 %', pct(retention), retention != null && retention >= 0.35],
-  ];
 
   let verdict = 'Ainda não há utilizadores suficientes nas duas versões para testar a hipótese.';
   if (ab.mw && ab.boot) {
@@ -208,12 +201,7 @@ export default function Poster() {
 
         <section className="pz-row">
           <div className="pz-card pz-half">
-            <h2>Metas vs realidade</h2>
-            <table className="pz-table pz-goals">
-              <thead><tr><th>Métrica</th><th>Meta</th><th>Real</th><th></th></tr></thead>
-              <tbody>{goals.map(([m, g, r, ok]) => <tr key={m}><td>{m}</td><td>{g}</td><td><b>{r}</b></td><td className={ok ? 'pz-ok' : 'pz-ko'}>{ok ? '✓' : '✗'}</td></tr>)}</tbody>
-            </table>
-            <h3 className="pz-mt">O que falhou e porquê</h3>
+            <h2>O que falhou e porquê</h2>
             <Editable id="failed" hint="[Escrever: o que não correu como esperado e a vossa explicação. Ex.: recrutamento, dias sem uso, problemas técnicos.]" />
           </div>
           <div className="pz-card pz-half">
