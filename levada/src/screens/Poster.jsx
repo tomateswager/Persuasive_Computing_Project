@@ -206,7 +206,10 @@ export default function Poster() {
           </div>
           <div className="pz-card pz-half">
             <h2>Resposta ao Red Team</h2>
-            <Editable id="redteam" hint="[Escrever: as 2–3 críticas principais da equipa revisora e o que fizemos com cada uma.]" />
+            <div className="pz-rt">
+              <p><b>Crítica:</b> quando a equipa Red Team testou a app, não conseguiu entrar na equipa de outra pessoa.</p>
+              <p><b>O que fizemos:</b> corrigimos a entrada e a mudança de equipa. Agora é possível entrar na equipa de outra pessoa com o código ou o link de convite, mudar de equipa e sair sem perder dados, e a liga mostra todos os membros.</p>
+            </div>
             <h3 className="pz-mt">O que mudámos desde o canvas</h3>
             <ul className="pz-list">
               <li>A prova social não mostra números abaixo de 10 pausas, para evitar o efeito contrário (regra fixa, pré-registada).</li>

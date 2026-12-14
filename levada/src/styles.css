@@ -233,3 +233,4 @@ td { font-variant-numeric: tabular-nums; }
 }
 
 .pz-fit { font-size: 13px; color: var(--muted); }
+.pz-rt { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
