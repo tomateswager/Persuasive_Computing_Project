@@ -201,10 +201,6 @@ export default function Poster() {
 
         <section className="pz-row">
           <div className="pz-card pz-half">
-            <h2>O que falhou e porquê</h2>
-            <Editable id="failed" hint="[Escrever: o que não correu como esperado e a vossa explicação. Ex.: recrutamento, dias sem uso, problemas técnicos.]" />
-          </div>
-          <div className="pz-card pz-half">
             <h2>Resposta ao Red Team</h2>
             <div className="pz-rt">
               <p><b>Crítica:</b> quando a equipa Red Team testou a app, não conseguiu entrar na equipa de outra pessoa.</p>
