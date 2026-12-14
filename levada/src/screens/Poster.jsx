@@ -151,7 +151,7 @@ export default function Poster() {
             <div className="pz-logo">LEVADA</div>
             <p className="pz-sub">Results Poster · 2 minutos de pausa, 100 metros de levada</p>
             <p className="pz-meta">Persuasive Computing · Universidade da Madeira · Demo Day 15 dez 2026</p>
-            <Editable id="team" className="pz-team" hint="Equipa [N.º]: [nomes dos membros]" />
+            <p className="pz-team"><b>Grupo GREGS</b> · João Silva 2075520 · Luís Andrade 2131023 · João Freitas 2146823 · João Silva 2187423</p>
           </div>
           <div className="pz-qr">
             {qr && <img src={qr} alt="QR code da app Levada" />}
