@@ -212,7 +212,6 @@ export default function Poster() {
               <li>Mudar de equipa ou sair sem perder dados; os km ficam na equipa onde foram feitos.</li>
               <li>A liga mostra todos os membros; a exclusão de colegas de PC vale só para os números oficiais.</li>
             </ul>
-            <Editable id="changes" hint="[Opcional: outras mudanças]" />
           </div>
         </section>
 
